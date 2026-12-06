@@ -47,6 +47,14 @@ This minimal example triggers both review rules. For meaningful comparisons, use
 
 ### Reproduce and test
 
+To gate a rollout, save an API payload like the example above in `windows.json`. After installing the requirements, run the following in a CI job:
+
+```sh
+python release_gate.py < windows.json > verdict.json
+```
+
+The CLI writes the same JSON report as the API. Exit status 0 passes the step, 1 flags a regression for review, and 2 reports invalid input on stderr. Preserve `verdict.json` as a job artifact when a valid comparison flags a release.
+
 ```sh
 python build_demo.py
 python -m unittest -v
