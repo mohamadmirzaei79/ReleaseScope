@@ -1,5 +1,7 @@
 # ReleaseScope
 
+Choose a release and select **Download CI verdict (.json)** to inspect the same report structure returned by the FastAPI endpoint and the Python release gate. The filename includes the service and version.
+
 **Did the last deployment make the service slower?** ReleaseScope compares request latency and HTTP server errors across two traffic windows. It pairs a Python analysis engine and FastAPI endpoint with an interactive release dashboard.
 
 [Open the interactive demo](https://mohamadmirzaei79.github.io/ReleaseScope/) · [Explore the analysis](analysis_core.py) · [Read the tests](test_analysis.py)
